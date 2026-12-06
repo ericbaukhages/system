@@ -24,8 +24,9 @@ Each role uses a distinct signing identity. No role signs for another.
 
 ## Tier 1: Agent-produced
 
-- The commit `author` reflects the agent or bot that did the work, not the
-  human owner.
+- Target state: the commit `author` reflects the agent or bot that did the work,
+  not the human owner. Until a bot identity and signing key exist, the human
+  remains the author and signer, with agent attribution carried by trailers.
 - A trailer records the assisting model, matching the existing convention in
   this repository:
   ```

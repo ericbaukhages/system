@@ -171,7 +171,8 @@ attestations as the source of truth.
 For this repository:
 
 1. **Agent produces a commit** with:
-   - `author` set to the agent/bot identity.
+   - `author` set to the agent/bot identity once a bot identity exists; until
+     then, the human remains the author and signer.
    - `Assisted-by: opencode-go/<model>` trailer (existing convention).
    - Optional `OpenCode-Session: <session-id>` trailer.
    - The commit may be unsigned, or signed with a dedicated agent key if one is

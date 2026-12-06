@@ -78,6 +78,15 @@ When an agent executes `git commit` on behalf of a human in this repository, the
 Assisted-by: opencode-go/kimi-k2.7-code
 ```
 
+When the OpenCode session ID is known, add it as a second trailer:
+
+```
+OpenCode-Session: ses_...
+```
+
+The human remains the commit author and signer for now. A dedicated bot identity
+and signing key are future work; see `docs/opencode/agent-workflow.md`.
+
 If the user explicitly asks to skip attribution for a specific commit, honor that exception for that commit only. Enforcement is currently handled by the `commit` skill in `agents/skills/commit/`; repo-level automation (e.g., a commit-msg hook or CI check) can be added later if desired.
 
 ## Adding a new user-level program

@@ -58,6 +58,12 @@ or, if the repository already records co-authors this way:
 Co-authored-by: opencode-go/kimi-k2.7-code
 ```
 
+If the OpenCode session ID is available, add a session trailer as well:
+
+```
+OpenCode-Session: ses_...
+```
+
 If the repository defines its own model-attribution format (for example in `AGENTS.md`, `CONTRIBUTING.md`, or a commit-message template), use that format instead.
 
 If the user explicitly asks you to skip model attribution for a specific commit, honor that request for that commit only and note the exception in your response.

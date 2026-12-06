@@ -43,10 +43,25 @@ This makes agent branches easy to identify on the remote.
 
 ## Commit conventions
 
-- Author: use the bot/agent identity, not the human owner.
+- Author: keep the human owner as the commit author for now. A dedicated
+  bot/agent identity is planned but not implemented yet.
 - Include `Assisted-by: opencode-go/<model>` in every assisted commit.
 - Include `OpenCode-Session: <session-id>` when the session ID is known.
-- Sign commits with the bot signing key if one is configured.
+- Sign commits with the human signing key (1Password SSH agent), as today.
+
+## Future: bot identity and signing
+
+We intend to give agents their own GitHub bot account and SSH signing key so
+agent commits can be verified without using the human's key. That is not
+implemented yet. Open problems:
+
+- Where the bot private key lives: 1Password with time-limited/session access,
+  or an encrypted file outside the agent's home directory.
+- Whether agent signing can be unattended or requires the human to be present.
+- How branch protection treats unsigned agent commits in the meantime.
+
+Until those are solved, the human remains the author and signer, and the
+`Assisted-by:` / `OpenCode-Session:` trailers carry the agent attribution.
 
 ## No direct changes to `main`
 
