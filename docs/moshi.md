@@ -22,7 +22,7 @@ LAN; Tailscale is a deliberate follow-up.
 | `pkgs/moshi-hook.nix` | Pinned upstream tarball (v0.4.78), sha256 from Moshi's `checksums.txt`. |
 | `pkgs/moshi-opencode-plugin.nix` | Runs that pinned binary's `install --target opencode` at build time so the plugin is immutable in the Nix store. |
 | `modules/nixos/ssh-moshi.nix` | OpenSSH with key-only auth, firewall for 22/tcp and mosh's 60000–61000/udp. |
-| `home/moshi.nix` | `mosh`, the `moshi-hook serve` systemd user unit, and symlinks to the generated plugin. |
+| `home/moshi.nix` | `mosh` and the `moshi-hook` CLI, the `moshi-hook serve` systemd user unit, and symlinks to the generated plugin. |
 | `workstation/hosts/t490s/configuration.nix` | Imports the NixOS module. |
 | `home/default.nix` | Imports the home module (Linux-gated). |
 
@@ -39,9 +39,9 @@ writing to the home directory imperatively at activation. The plugin's debug
 helper points at the same store path as the daemon.
 
 The firewall rules are interface-agnostic: 22/tcp and 60000–61000/udp are
-accepted on every network the t490s joins, a tailnet included. This config does
-no port forwarding, so it does not expose those ports to the public internet,
-but "LAN-only" would be inaccurate.
+accepted on every network the t490s joins, a tailnet included. No router port
+forwarding is configured here, but "LAN-only" would be inaccurate: any device
+that can reach the host on such a network is allowed through the host firewall.
 
 ## First-time setup
 
