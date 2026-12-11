@@ -23,12 +23,15 @@ in
     ./neovim
     ./kitty.nix
     ./opencode.nix
+    ./moshi.nix
     ./trials
   ];
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
+      "moshi-hook"
+      "moshi-opencode-plugin"
       "obsidian"
       "todoist-electron"
     ];
