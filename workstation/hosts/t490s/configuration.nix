@@ -9,6 +9,7 @@
     ../../modules/nixos/desktop.nix
     ../../../modules/nixos/packages.nix
     ../../../modules/nixos/tailscale.nix
+    ../../../modules/nixos/ssh-moshi.nix
   ];
 
   networking.hostName = "t490s";

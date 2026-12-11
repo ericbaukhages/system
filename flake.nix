@@ -133,6 +133,10 @@
                       ];
                     };
                   };
+                moshi-hook = prev.callPackage ./pkgs/moshi-hook.nix { };
+                moshi-opencode-plugin = final.callPackage ./pkgs/moshi-opencode-plugin.nix {
+                  moshiHook = final.moshi-hook;
+                };
                 leaf = prev.rustPlatform.buildRustPackage {
                   pname = "leaf";
                   version = "1.28.2";
