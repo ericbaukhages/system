@@ -12,7 +12,10 @@ stdenv.mkDerivation {
   pname = "moshi-opencode-plugin";
   version = moshiHook.version;
 
-  src = ./.;
+  # No source to unpack: the plugin is generated entirely in installPhase.
+  # `dontUnpack` is required because stdenv's unpackPhase errors when src is null.
+  src = null;
+  dontUnpack = true;
 
   installPhase = ''
     runHook preInstall

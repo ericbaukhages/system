@@ -12,8 +12,12 @@ let
   stateDir = "${config.home.homeDirectory}/.local/state/moshi";
 in
 lib.mkIf pkgs.stdenv.isLinux {
-  # mosh-server must exist on the host for Pro's resilient connections.
-  home.packages = [ pkgs.mosh ];
+  # mosh-server for Pro's resilient connections, and the CLI in the login
+  # shell PATH so Moshi's host probe and the documented commands work.
+  home.packages = [
+    pkgs.mosh
+    pkgs.moshi-hook
+  ];
 
   systemd.user.services.moshi-hook = {
     Unit = {

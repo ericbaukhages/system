@@ -1,7 +1,9 @@
 {
   # Host side of Moshi (getmoshi.app): the phone connects to the normal
-  # OpenSSH server over the LAN, and `mosh` keeps that session alive across
-  # network changes. No port forwarding is configured; this is LAN-only.
+  # OpenSSH server, and `mosh` keeps that session alive across network changes.
+  # No port forwarding is configured here, but these firewall rules are
+  # interface-agnostic: 22/tcp and mosh's UDP range are accepted on every
+  # network the laptop joins, including a future tailnet.
   #
   # ~/.ssh/authorized_keys is deliberately left user-owned so Moshi's Easy
   # Pair (`moshi-hook host setup`) or a manual step can add the phone's key.

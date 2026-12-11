@@ -3,7 +3,7 @@ title: "Moshi: phone access to the t490s"
 type: reference
 status: active
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [moshi, nixos, home-manager, ssh, mosh, opencode]
 ---
 
@@ -38,11 +38,25 @@ regenerated when the pin changes, without vendoring the generated file or
 writing to the home directory imperatively at activation. The plugin's debug
 helper points at the same store path as the daemon.
 
+The firewall rules are interface-agnostic: 22/tcp and 60000–61000/udp are
+accepted on every network the t490s joins, a tailnet included. This config does
+no port forwarding, so it does not expose those ports to the public internet,
+but "LAN-only" would be inaccurate.
+
 ## First-time setup
 
 1. Install Moshi on the phone and keep the t490s awake on AC power (the GNOME
    keep-awake setting is currently manual, not in this repo).
-2. In Moshi, open Settings → Setup Guide and copy the pairing token. Pair
+2. Apply the config, then start a new shell so `moshi-hook` from the profile is
+   on `PATH`:
+
+   ```sh
+   just check
+   just rebuild          # sshd + firewall
+   just home             # daemon, mosh, OpenCode plugin, CLI
+   ```
+
+3. In Moshi, open Settings → Setup Guide and copy the pairing token. Pair
    without leaking the token to shell history:
 
    ```sh
@@ -53,27 +67,27 @@ helper points at the same store path as the daemon.
    )
    ```
 
-3. Add the phone key to the t490s: either Easy Pair
-   (`moshi-hook host setup`, which needs sshd running) or paste the phone's
-   public key into `~/.ssh/authorized_keys`.
-4. Apply the config and verify:
+4. Add the phone key to the t490s: either Easy Pair
+   (`moshi-hook host setup` — sshd is now running) or paste the phone's public
+   key into `~/.ssh/authorized_keys`.
+5. Verify, then add the host in Moshi by its LAN address/hostname and connect
+   from the same Wi-Fi. Check the tmux session picker and, from a terminal
+   session, the diff viewer:
 
    ```sh
-   just check
-   just rebuild          # sshd + firewall
-   just home             # daemon, mosh, OpenCode plugin
    systemctl --user status moshi-hook
    moshi-hook doctor
    ```
 
-5. In Moshi, add the t490s by its LAN address/hostname and connect from the
-   same Wi-Fi. Check the tmux session picker and, from a terminal session, the
-   diff viewer.
-
-Consider `moshi-hook e2ee enable`: without it, notification summaries (short
+Consider `moshi-hook e2ee enable`. Without it, notification summaries (short
 prompt/response excerpts, approval commands) pass through Moshi's servers. With
-it, the server only routes ciphertext the phone can decrypt. See
-[Moshi's privacy notes](https://getmoshi.app/docs/hooks#data-privacy).
+it, the prompt/response text, approval commands and choices, your decisions,
+and most metadata (project and pane names, model, tool, account, context
+remaining) are sealed before they reach Moshi. Still readable by the server
+for routing and delivery: event and session IDs, which agent, event type,
+timestamps, usage percentages, pairing details and the host's IP. See
+[Moshi's privacy notes](https://getmoshi.app/docs/hooks#data-privacy) and
+[E2EE details](https://getmoshi.app/docs/e2ee).
 
 ## Upgrades and self-update
 
